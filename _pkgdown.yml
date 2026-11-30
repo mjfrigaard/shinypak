@@ -6,28 +6,27 @@ template:
   theme: arrow-light
   theme-dark: arrow-dark
   bslib:
-    # 70s palette
-    primary:   "#2A6F77"   # Teal, links and buttons
-    secondary: "#1B2A41"   # Midnight Navy
-    success:   "#5B8C5A"   # Avocado Green
-    info:      "#2A6F77"   # Teal
-    warning:   "#E8A33D"   # Harvest Gold
-    danger:    "#B83A4B"   # Brick Red
+    # No-Risk Planet palette (Imagination, March 1955)
+    primary:   "#E40802"   # Jumpsuit Red, links and buttons
+    secondary: "#312F54"   # Robot Indigo
+    info:      "#312F54"   # Robot Indigo
+    warning:   "#E6703D"   # Solar Foods Orange
+    danger:    "#7E0705"   # Oxblood
     # light mode
     body-bg:          "#FFFFFF"   # White
-    body-color:       "#3E2A1E"   # Chocolate Brown
-    headings-color:   "#1B2A41"   # Midnight Navy
-    link-hover-color: "#D2562B"   # Burnt Orange
-    code-color:       "#B83A4B"   # Brick Red
-    code-bg:          "#F9F3E1"   # Cream, softened
-    navbar-light-bg:  "#F9F3E1"   # Cream, softened
+    body-color:       "#312F54"   # Robot Indigo
+    headings-color:   "#7E0705"   # Oxblood
+    link-hover-color: "#7E0705"   # Oxblood
+    code-color:       "#7E0705"   # Oxblood
+    code-bg:          "#FBF3EA"   # Chrome Cream, softened
+    navbar-light-bg:  "#FBF3EA"   # Chrome Cream, softened
     # dark mode
-    body-bg-dark:          "#1B2A41"   # Midnight Navy
-    body-color-dark:       "#F2E6C2"   # Cream
-    link-color-dark:       "#E8A33D"   # Harvest Gold
-    link-hover-color-dark: "#D2562B"   # Burnt Orange
-    code-color-dark:       "#E8A33D"   # Harvest Gold
-    navbar-dark-bg:        "#3E2A1E"   # Chocolate Brown
+    body-bg-dark:          "#211F3A"   # Robot Indigo, deepened
+    body-color-dark:       "#F6E6D5"   # Chrome Cream
+    link-color-dark:       "#E6703D"   # Solar Foods Orange
+    link-hover-color-dark: "#F6E6D5"   # Chrome Cream
+    code-color-dark:       "#E6703D"   # Solar Foods Orange
+    navbar-dark-bg:        "#312F54"   # Robot Indigo
     base_font:
       google: Ubuntu
     heading_font:

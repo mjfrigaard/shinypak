@@ -1,8 +1,8 @@
-// 70s palette accents (colors are set in _pkgdown.yml)
+// No-Risk Planet palette accents (colors are set in _pkgdown.yml)
 
-// Burnt Orange stripe under the navbar in both modes
+// Jumpsuit Red stripe under the navbar in both modes
 .navbar {
-  border-bottom: 3px solid #D2562B;
+  border-bottom: 3px solid #E40802;
 }
 
 // Inline code: small pill
@@ -11,15 +11,15 @@
   border-radius: 0.25rem;
 }
 
-// Code blocks: Cream in light mode, tinted Navy in dark mode
+// Code blocks: softened Chrome Cream in light mode, tinted Robot Indigo in dark mode
 pre {
-  background-color: #F9F3E1 !important;
-  border: 1px solid rgba(62, 42, 30, 0.15);
+  background-color: #FBF3EA !important;
+  border: 1px solid rgba(49, 47, 84, 0.15);
 }
 
 [data-bs-theme="dark"] pre {
-  background-color: rgba(242, 230, 194, 0.06) !important;
-  border-color: rgba(242, 230, 194, 0.15);
+  background-color: rgba(246, 230, 213, 0.06) !important;
+  border-color: rgba(246, 230, 213, 0.15);
 }
 
 pre code {
