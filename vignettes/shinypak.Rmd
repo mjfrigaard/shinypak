@@ -12,69 +12,97 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
+# call stacks are read from the package source in ../R
+has_stackcallr <- requireNamespace("stackcallr", quietly = TRUE) &&
+  dir.exists("../R")
 ```
 
-Each chapter in the [Shiny App-Packages book](https://mjfrigaard.github.io/shiny-app-pkgs/) has a matching Shiny application, and each of those applications lives on its own branch of the [`sap`](https://github.com/mjfrigaard/sap) repository. Cloning branches by hand gets tedious after the second or third chapter, so `shinypak` handles it for you. This vignette covers authenticating with GitHub, finding an app, launching or downloading it, and using `is_r_package()` to check what a folder actually contains.
+Each chapter in the [Shiny App-Packages book](https://mjfrigaard.github.io/shiny-app-pkgs/) has a matching Shiny application, and each application lives on its own branch of the [`sap`](https://github.com/mjfrigaard/sap) repository. Cloning branches by hand gets tedious after the second or third chapter, so `shinypak` handles it for you. In this vignette I'll cover authenticating with GitHub, finding an app, launching or downloading it, and checking what a folder contains with `is_r_package()`.
+
+Each function also comes with its call stack: the functions it calls, and the functions those call. I've built these with [`stackcallr`](https://mjfrigaard.github.io/stackcallr/), which reads the source code without running it. The call stacks show what happens when you call a function, so you'll know which package (`gert`, `shiny`, or `pkgload`) is doing the work if something goes wrong.
 
 ## Authentication
 
-`shinypak` assumes you have GitHub and RStudio (or Positron) synced. You can read more about setting this up on the [`gert` package website](https://docs.ropensci.org/gert/#automatic-authentication):
+`shinypak` assumes you have GitHub and RStudio (or Positron) synced. The [`gert` package website](https://docs.ropensci.org/gert/#automatic-authentication) describes how this works:
 
 > "*In `gert`, authentication is done automatically using the [`credentials` package](https://docs.ropensci.org/credentials/articles/intro.html). This package calls out to the local OS credential store which is also used by the git command line. Therefore `gert` will automatically pick up on https credentials that are safely stored in your OS keychain.*"
 
+`list_apps()` calls the git command line directly, so you'll also need [git](https://git-scm.com/downloads) installed and on your `PATH`.
 
 ## Workflow
 
-After authenticating with GitHub, a typical workflow with `shinypak` would be: 
+After authenticating with GitHub, a typical workflow with `shinypak` has five steps.
 
-1. Install and load the package
+1. Install and load the package:
 
 ```{r eval=FALSE}
 install.packages('pak')
 pak::pak("mjfrigaard/shinypak", force = TRUE)
 ```
 
-
 ```{r pkg}
 library(shinypak)
 ```
 
-2. Find an example application in a chapter to follow along with (we'll use `02.3_proj-app`). 
+2. Find an example application in a chapter to follow along with (we'll use `02.3_proj-app`).
 
-3. Confirm the branch name with `list_apps()`. Supplying a `regex` returns only the branches matching a particular chapter or topic:
+3. Confirm the branch name with `list_apps()`. Supplying a `regex` returns only the branches matching a chapter or topic:
 
 ```{r}
-list_apps(regex = "^02.3") 
+list_apps(regex = "^02.3")
 ```
 
 ```{r}
-list_apps(regex = "proj-app") 
+list_apps(regex = "proj-app")
 ```
 
-4. To launch an app from the [Shiny App-Packages book](https://mjfrigaard.github.io/shiny-app-pkgs/), you can supply the name of the branch to `launch()`:
+   * `list_apps()` makes a bare clone of `sap` (branch names and commit history, no files) with `git_clone_bare()`, then reads the branches with `gert::git_branch_list()`. The call stack below shows both steps:
+
+```{r eval=FALSE}
+stackcallr::call_tree_dir("R", root = "list_apps", include_ns = "gert")
+```
+
+```{r echo=FALSE, eval=has_stackcallr}
+stackcallr::call_tree_dir("../R", root = "list_apps", include_ns = "gert")
+```
+
+4. To launch an app from the [Shiny App-Packages book](https://mjfrigaard.github.io/shiny-app-pkgs/), supply the name of the branch to `launch()`:
 
 ```{r , eval=FALSE}
 launch(app = "<branch>")
 ```
-  - For example, the `02.3_proj-app` branch comes from the [early chapters of Shiny App-Packages](https://mjfrigaard.github.io/shiny-app-pkgs/shiny.html#sec-shiny-folders), so the app isn't quite an app-package yet:
+
+   * For example, the `02.3_proj-app` branch comes from the [early chapters of Shiny App-Packages](https://mjfrigaard.github.io/shiny-app-pkgs/shiny.html#sec-shiny-folders), so the app isn't quite an app-package yet:
 
 ```{r , eval=FALSE}
 launch(app = "02.3_proj-app")
 ```
 
-  - `launch()` will check if the application has already been downloaded, download the application files into a folder in the current working directory, then launch the app:
+   * `launch()` checks whether the application has already been downloaded. If it hasn't, the application files are downloaded into a folder in the current working directory before the app launches:
 
     ``` bash
     ✔ '02.3_proj-app' not in local working directory [59ms]
-    ✔ downloading '02.3_proj-app' [10.7s] 
-    ✔ got '02.3_proj-app' [163ms]         
-    ✔ Launching app with: shiny::shinyAppDir('02.3_proj-app/app.R') 
+    ✔ downloading '02.3_proj-app' [10.7s]
+    ✔ got '02.3_proj-app' [163ms]
+    ✔ Launching app with: shiny::shinyAppDir('02.3_proj-app/app.R')
     ```
 
-  - If the branch is storing an app-package, `launch()` loads the package and then launches the application:
+   * If the branch stores an app-package, `launch()` loads the package and then launches the application:
 
 ```{r launch, echo=FALSE, out.width='100%', fig.align='center'}
 knitr::include_graphics("../man/figures/launch_02.3_app.gif")
+```
+
+   * The call stack for `launch()` shows where each path goes. `get_app()` downloads the branch, and `is_r_package()` decides how it runs: app-packages are loaded with `load_all()` and run with `runApp()`, and plain apps run with `shinyAppDir()`:
+
+```{r eval=FALSE}
+stackcallr::call_tree_dir("R", root = "launch",
+  include_ns = c("gert", "shiny", "pkgload"))
+```
+
+```{r echo=FALSE, eval=has_stackcallr}
+stackcallr::call_tree_dir("../R", root = "launch",
+  include_ns = c("gert", "shiny", "pkgload"))
 ```
 
 5. If you'd prefer to download the application without launching it, call `get_app()`. The branch is downloaded into your current working directory:
@@ -87,7 +115,7 @@ get_app(app = "05_roxygen2")
 knitr::include_graphics("../man/figures/get_app.gif")
 ```
 
-  - Supply `open = TRUE` to open the new project in a fresh IDE session:
+   * Supply `open = TRUE` to open the new project in a fresh IDE session:
 
 ```{r , eval=FALSE}
 get_app(app = "05_roxygen2", open = TRUE)
@@ -97,7 +125,19 @@ get_app(app = "05_roxygen2", open = TRUE)
 knitr::include_graphics("../man/figures/get_app_open.gif")
 ```
 
-  - If the app is already downloaded, the files are updated with the latest commit to the branch.
+   * If the app is already downloaded, the files are updated with the latest commit to the branch.
+
+   * `get_app()` has the shortest call stack. `git_clone()` downloads the branch, and `openProject()` opens it when `open = TRUE`:
+
+```{r eval=FALSE}
+stackcallr::call_tree_dir("R", root = "get_app",
+  include_ns = c("gert", "rstudioapi"))
+```
+
+```{r echo=FALSE, eval=has_stackcallr}
+stackcallr::call_tree_dir("../R", root = "get_app",
+  include_ns = c("gert", "rstudioapi"))
+```
 
 ## Helper functions
 
@@ -130,7 +170,7 @@ Setting `verbose = TRUE` prints the details of each check:
 
 ```{r , eval=TRUE}
 is_r_package(
-  path = system.file("pkg", package = "shinypak"), 
+  path = system.file("pkg", package = "shinypak"),
   verbose = TRUE)
 ```
 
@@ -138,11 +178,23 @@ The verbose output tells you what's missing, not just whether the check failed. 
 
 ```{r}
 is_r_package(
-    path = system.file("app", package = "shinypak"), 
+    path = system.file("app", package = "shinypak"),
     verbose = TRUE)
 ```
 
-This tells us `app` is missing fields from its `DESCRIPTION`, and its `.Rproj` file isn't configured with RStudio's build tools.
+The output above tells us `app` is missing fields from its `DESCRIPTION`, and its `.Rproj` file isn't configured with RStudio's build tools.
+
+### What `is_r_package()` calls
+
+The call stack for `is_r_package()` shows the two checks. `is_pkg_description()` reads the `DESCRIPTION` file, `is_pkg_rproj()` reads the `.Rproj` file, and both search for fields with `check_text_field()`:
+
+```{r eval=FALSE}
+stackcallr::call_tree_dir("R", root = "is_r_package")
+```
+
+```{r echo=FALSE, eval=has_stackcallr}
+stackcallr::call_tree_dir("../R", root = "is_r_package")
+```
 
 ## Lookup table
 
@@ -158,6 +210,6 @@ knitr::kable(topic_lookup)
 
 ## Recap
 
-The workflow is three functions: `list_apps()` to find the branch you want, `launch()` to run it, and `get_app()` to download it without running it. `is_r_package()` is there for when you want to confirm whether a folder is a package, an app, or just a project.
+The workflow is three functions: `list_apps()` finds the branch you want, `launch()` runs it, and `get_app()` downloads it without running it. `is_r_package()` confirms whether a folder is a package, an app, or just a project. The call stacks show that `gert` does the downloading, `shiny` and `pkgload` do the launching, and `is_r_package()` decides which launch path an app takes.
 
 The source for every application is on a branch of the [`sap` repository](https://github.com/mjfrigaard/sap/branches/all), and each branch maps back to a chapter in [Shiny App-Packages](https://mjfrigaard.github.io/shiny-app-pkgs/).
