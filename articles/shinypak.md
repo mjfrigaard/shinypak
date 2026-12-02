@@ -337,6 +337,7 @@ topic_lookup
 | 16.4_test-snapshots | Tests | Test snapshots |
 | 17_test-modules | Tests | Testing modules |
 | 18_test-system | Tests | System tests |
+| 18.1_non-pkg-tests | Tests | Apps outside a package |
 | 19_shinyappsio | Deploy | Deploy to shinyapps.io |
 | 20_docker | Deploy | Deploying with Docker |
 | 21.1_gha-style | Deploy | Deploying with GitHub Actions (styling code) |
