@@ -1,7 +1,7 @@
 describe("branches dataset", {
 
-  test_that("contains 44 app branches", {
-    expect_equal(nrow(branches), 44L)
+  test_that("contains 45 app branches", {
+    expect_equal(nrow(branches), 45L)
   })
 
   test_that("does not contain removed branches", {
@@ -37,8 +37,8 @@ describe("branches dataset", {
 
 describe("topic_lookup dataset", {
 
-  test_that("has 44 rows and 3 columns", {
-    expect_equal(nrow(topic_lookup), 44L)
+  test_that("has 45 rows and 3 columns", {
+    expect_equal(nrow(topic_lookup), 45L)
     expect_equal(ncol(topic_lookup), 3L)
   })
 

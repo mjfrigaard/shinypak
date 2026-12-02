@@ -27,6 +27,7 @@ branches <- data.frame(
     "16.4_test-snapshots",
     "17_test-modules",
     "18_test-system",
+    "18.1_non-pkg-tests",
     "19_shinyappsio",
     "20_docker",
     "21.1_gha-style",

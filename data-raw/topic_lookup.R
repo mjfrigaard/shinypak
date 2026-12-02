@@ -27,6 +27,7 @@ topic_lookup <- data.frame(
     "16.4_test-snapshots",
     "17_test-modules",
     "18_test-system",
+    "18.1_non-pkg-tests",
     "19_shinyappsio",
     "20_docker",
     "21.1_gha-style",
@@ -73,6 +74,7 @@ topic_lookup <- data.frame(
     "Tests",           # 16.4_test-snapshots
     "Tests",           # 17_test-modules
     "Tests",           # 18_test-system
+    "Tests",           # 18.1_non-pkg-tests
     "Deploy",          # 19_shinyappsio
     "Deploy",          # 20_docker
     "Deploy",          # 21.1_gha-style
@@ -119,6 +121,7 @@ topic_lookup <- data.frame(
     "Test snapshots",                                         # 16.4_test-snapshots
     "Testing modules",                                        # 17_test-modules
     "System tests",                                           # 18_test-system
+    "Apps outside a package",                                 # 18.1_non-pkg-tests
     "Deploy to shinyapps.io",                                 # 19_shinyappsio
     "Deploying with Docker",                                  # 20_docker
     "Deploying with GitHub Actions (styling code)",           # 21.1_gha-style
