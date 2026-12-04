@@ -11,3 +11,4 @@
 ^\.claude$
 ^_stash\.R$
 ^\.Rhistory$
+^vignettes/articles$
