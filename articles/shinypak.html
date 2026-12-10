@@ -12,7 +12,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="shinypak">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="shinypak_files/libs/quarto-html/popper.min.js"></script><script src="shinypak_files/libs/quarto-html/tippy.umd.min.js"></script><link href="shinypak_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="shinypak_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="shinypak">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -60,116 +62,96 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>shinypak</h1>
-            
-      
-      <small class="dont-index">Source: <a href="https://github.com/mjfrigaard/shinypak/blob/main/vignettes/shinypak.Rmd" class="external-link"><code>vignettes/shinypak.Rmd</code></a></small>
-      <div class="d-none name"><code>shinypak.Rmd</code></div>
+
+
+
+
+      <small class="dont-index">Source: <a href="https://github.com/mjfrigaard/shinypak/blob/main/vignettes/shinypak.qmd" class="external-link"><code>vignettes/shinypak.qmd</code></a></small>
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<p>Each chapter in the <a href="https://mjfrigaard.github.io/shiny-app-pkgs/" class="external-link">Shiny App-Packages
-book</a> has a matching Shiny application, and each application lives on
-its own branch of the <a href="https://github.com/mjfrigaard/sap" class="external-link"><code>sap</code></a>
-repository. Cloning branches by hand gets tedious after the second or
-third chapter, so <code>shinypak</code> handles it for you. In this
-vignette I’ll cover authenticating with GitHub, finding an app,
-launching or downloading it, and checking what a folder contains with
-<code><a href="../reference/is_r_package.html">is_r_package()</a></code>.</p>
-<p>Each function also comes with its call stack: the functions it calls,
-and the functions those call. I’ve built these with <a href="https://mjfrigaard.github.io/stackcallr/" class="external-link"><code>stackcallr</code></a>,
-which reads the source code without running it. The call stacks show
-what happens when you call a function, so you’ll know which package
-(<code>gert</code>, <code>shiny</code>, or <code>pkgload</code>) is
-doing the work if something goes wrong.</p>
-<div class="section level2">
-<h2 id="authentication">Authentication<a class="anchor" aria-label="anchor" href="#authentication"></a>
+
+
+
+
+
+    <p>Each chapter in the <a href="https://mjfrigaard.github.io/shiny-app-pkgs/" class="external-link">Shiny App-Packages book</a> has a matching Shiny application, and each application lives on its own branch of the <a href="https://github.com/mjfrigaard/sap" class="external-link"><code>sap</code></a> repository. Cloning branches by hand gets tedious after the second or third chapter, so <code>shinypak</code> handles it for you. In this vignette I’ll cover authenticating with GitHub, finding an app, launching or downloading it, and checking what a folder contains with <code><a href="../reference/is_r_package.html">is_r_package()</a></code>.</p>
+<p>Each function also comes with its call stack: the functions it calls, and the functions those call. I’ve built these with <a href="https://mjfrigaard.github.io/stackcallr/" class="external-link"><code>stackcallr</code></a>, which reads the source code without running it. The call stacks show what happens when you call a function, so you’ll know which package (<code>gert</code>, <code>shiny</code>, or <code>pkgload</code>) is doing the work if something goes wrong.</p>
+<section class="level2"><h2 id="authentication">Authentication<a class="anchor" aria-label="anchor" href="#authentication"></a>
 </h2>
-<p><code>shinypak</code> assumes you have GitHub and RStudio (or
-Positron) synced. The <a href="https://docs.ropensci.org/gert/#automatic-authentication" class="external-link"><code>gert</code>
-package website</a> describes how this works:</p>
+<p><code>shinypak</code> assumes you have GitHub and RStudio (or Positron) synced. The <a href="https://docs.ropensci.org/gert/#automatic-authentication" class="external-link"><code>gert</code> package website</a> describes how this works:</p>
 <blockquote>
-<p>“<em>In <code>gert</code>, authentication is done automatically using
-the <a href="https://docs.ropensci.org/credentials/articles/intro.html" class="external-link"><code>credentials</code>
-package</a>. This package calls out to the local OS credential store
-which is also used by the git command line. Therefore <code>gert</code>
-will automatically pick up on https credentials that are safely stored
-in your OS keychain.</em>”</p>
+<p>“<em>In <code>gert</code>, authentication is done automatically using the <a href="https://docs.ropensci.org/credentials/articles/intro.html" class="external-link"><code>credentials</code> package</a>. This package calls out to the local OS credential store which is also used by the git command line. Therefore <code>gert</code> will automatically pick up on https credentials that are safely stored in your OS keychain.</em>”</p>
 </blockquote>
-<p><code><a href="../reference/list_apps.html">list_apps()</a></code> calls the git command line directly, so
-you’ll also need <a href="https://git-scm.com/downloads" class="external-link">git</a>
-installed and on your <code>PATH</code>.</p>
-</div>
-<div class="section level2">
-<h2 id="workflow">Workflow<a class="anchor" aria-label="anchor" href="#workflow"></a>
+<p><code><a href="../reference/list_apps.html">list_apps()</a></code> calls the git command line directly, so you’ll also need <a href="https://git-scm.com/downloads" class="external-link">git</a> installed and on your <code>PATH</code>.</p>
+</section><section class="level2"><h2 id="workflow">Workflow<a class="anchor" aria-label="anchor" href="#workflow"></a>
 </h2>
-<p>After authenticating with GitHub, a typical workflow with
-<code>shinypak</code> has five steps.</p>
-<ol style="list-style-type: decimal">
+<p>After authenticating with GitHub, a typical workflow with <code>shinypak</code> has five steps.</p>
+<ol type="1">
 <li>Install and load the package:</li>
 </ol>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">'pak'</span><span class="op">)</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"mjfrigaard/shinypak"</span>, force <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/shinypak/">shinypak</a></span><span class="op">)</span></span></code></pre></div>
-<ol start="2" style="list-style-type: decimal">
-<li><p>Find an example application in a chapter to follow along with
-(we’ll use <code>02.3_proj-app</code>).</p></li>
-<li><p>Confirm the branch name with <code><a href="../reference/list_apps.html">list_apps()</a></code>. Supplying
-a <code>regex</code> returns only the branches matching a chapter or
-topic:</p></li>
+</div>
+<ol start="2" type="1">
+<li><p>Find an example application in a chapter to follow along with (we’ll use <code>02.3_proj-app</code>).</p></li>
+<li><p>Confirm the branch name with <code><a href="../reference/list_apps.html">list_apps()</a></code>. Supplying a <code>regex</code> returns only the branches matching a chapter or topic:</p></li>
 </ol>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/list_apps.html">list_apps</a></span><span class="op">(</span>regex <span class="op">=</span> <span class="st">"^02.3"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          branch        last_updated</span></span>
 <span><span class="co">#&gt; 4 02.3_proj-app 2025-03-11 13:43:18</span></span></code></pre></div>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/list_apps.html">list_apps</a></span><span class="op">(</span>regex <span class="op">=</span> <span class="st">"proj-app"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          branch        last_updated</span></span>
 <span><span class="co">#&gt; 4 02.3_proj-app 2025-03-11 13:43:18</span></span></code></pre></div>
+</div>
 <ul>
 <li>
-<code><a href="../reference/list_apps.html">list_apps()</a></code> makes a bare clone of <code>sap</code>
-(branch names and commit history, no files) with
-<code>git_clone_bare()</code>, then reads the branches with
-<code><a href="https://docs.ropensci.org/gert/reference/git_branch.html" class="external-link">gert::git_branch_list()</a></code>. The call stack below shows both
-steps:</li>
+<code><a href="../reference/list_apps.html">list_apps()</a></code> makes a bare clone of <code>sap</code> (branch names and commit history, no files) with <code>git_clone_bare()</code>, then reads the branches with <code><a href="https://docs.ropensci.org/gert/reference/git_branch.html" class="external-link">gert::git_branch_list()</a></code>. The call stack below shows both steps:</li>
 </ul>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"R"</span>, root <span class="op">=</span> <span class="st">"list_apps"</span>, include_ns <span class="op">=</span> <span class="st">"gert"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="cell">
 <pre><code><span><span class="co">#&gt; █─list_apps</span></span>
 <span><span class="co">#&gt; ├─git_clone_bare</span></span>
 <span><span class="co">#&gt; ├─git_branch_list</span></span>
 <span><span class="co">#&gt; ├─sep_cols</span></span>
 <span><span class="co">#&gt; └─%nin%</span></span></code></pre>
-<ol start="4" style="list-style-type: decimal">
-<li>To launch an app from the <a href="https://mjfrigaard.github.io/shiny-app-pkgs/" class="external-link">Shiny App-Packages
-book</a>, supply the name of the branch to <code><a href="../reference/launch.html">launch()</a></code>:</li>
+</div>
+<ol start="4" type="1">
+<li>To launch an app from the <a href="https://mjfrigaard.github.io/shiny-app-pkgs/" class="external-link">Shiny App-Packages book</a>, supply the name of the branch to <code><a href="../reference/launch.html">launch()</a></code>:</li>
 </ol>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/launch.html">launch</a></span><span class="op">(</span>app <span class="op">=</span> <span class="st">"&lt;branch&gt;"</span><span class="op">)</span></span></code></pre></div>
+</div>
 <ul>
-<li>For example, the <code>02.3_proj-app</code> branch comes from the <a href="https://mjfrigaard.github.io/shiny-app-pkgs/shiny.html#sec-shiny-folders" class="external-link">early
-chapters of Shiny App-Packages</a>, so the app isn’t quite an
-app-package yet:</li>
+<li>For example, the <code>02.3_proj-app</code> branch comes from the <a href="https://mjfrigaard.github.io/shiny-app-pkgs/shiny.html#sec-shiny-folders" class="external-link">early chapters of Shiny App-Packages</a>, so the app isn’t quite an app-package yet:</li>
 </ul>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/launch.html">launch</a></span><span class="op">(</span>app <span class="op">=</span> <span class="st">"02.3_proj-app"</span><span class="op">)</span></span></code></pre></div>
+</div>
 <ul>
 <li>
-<code><a href="../reference/launch.html">launch()</a></code> checks whether the application has already
-been downloaded. If it hasn’t, the application files are downloaded into
-a folder in the current working directory before the app launches:</li>
+<code><a href="../reference/launch.html">launch()</a></code> checks whether the application has already been downloaded. If it hasn’t, the application files are downloaded into a folder in the current working directory before the app launches:</li>
 </ul>
 <pre><code>``` bash
 ✔ '02.3_proj-app' not in local working directory [59ms]
@@ -178,20 +160,25 @@ a folder in the current working directory before the app launches:</li>
 ✔ Launching app with: shiny::shinyAppDir('02.3_proj-app/app.R')
 ```</code></pre>
 <ul>
-<li>If the branch stores an app-package, <code><a href="../reference/launch.html">launch()</a></code> loads the
-package and then launches the application:</li>
+<li>If the branch stores an app-package, <code><a href="../reference/launch.html">launch()</a></code> loads the package and then launches the application:</li>
 </ul>
-<p><img src="../reference/figures/launch_02.3_app.gif" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="../reference/figures/launch_02.3_app.gif" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
 <ul>
-<li>The call stack for <code><a href="../reference/launch.html">launch()</a></code> shows where each path goes.
-<code><a href="../reference/get_app.html">get_app()</a></code> downloads the branch, and
-<code><a href="../reference/is_r_package.html">is_r_package()</a></code> decides how it runs: app-packages are loaded
-with <code>load_all()</code> and run with <code>runApp()</code>, and
-plain apps run with <code>shinyAppDir()</code>:</li>
+<li>The call stack for <code><a href="../reference/launch.html">launch()</a></code> shows where each path goes. <code><a href="../reference/get_app.html">get_app()</a></code> downloads the branch, and <code><a href="../reference/is_r_package.html">is_r_package()</a></code> decides how it runs: app-packages are loaded with <code>load_all()</code> and run with <code>runApp()</code>, and plain apps run with <code>shinyAppDir()</code>:</li>
 </ul>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"R"</span>, root <span class="op">=</span> <span class="st">"launch"</span>,</span>
 <span>  include_ns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gert"</span>, <span class="st">"shiny"</span>, <span class="st">"pkgload"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="cell">
 <pre><code><span><span class="co">#&gt; █─launch</span></span>
 <span><span class="co">#&gt; ├─█─get_app</span></span>
 <span><span class="co">#&gt; │ └─git_clone</span></span>
@@ -203,376 +190,522 @@ plain apps run with <code>shinyAppDir()</code>:</li>
 <span><span class="co">#&gt; ├─load_all</span></span>
 <span><span class="co">#&gt; ├─runApp</span></span>
 <span><span class="co">#&gt; └─shinyAppDir</span></span></code></pre>
-<ol start="5" style="list-style-type: decimal">
-<li>If you’d prefer to download the application without launching it,
-call <code><a href="../reference/get_app.html">get_app()</a></code>. The branch is downloaded into your current
-working directory:</li>
+</div>
+<ol start="5" type="1">
+<li>If you’d prefer to download the application without launching it, call <code><a href="../reference/get_app.html">get_app()</a></code>. The branch is downloaded into your current working directory:</li>
 </ol>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/get_app.html">get_app</a></span><span class="op">(</span>app <span class="op">=</span> <span class="st">"05_roxygen2"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="../reference/figures/get_app.gif" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="../reference/figures/get_app.gif" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
 <ul>
-<li>Supply <code>open = TRUE</code> to open the new project in a fresh
-IDE session:</li>
+<li>Supply <code>open = TRUE</code> to open the new project in a fresh IDE session:</li>
 </ul>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/get_app.html">get_app</a></span><span class="op">(</span>app <span class="op">=</span> <span class="st">"05_roxygen2"</span>, open <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="../reference/figures/get_app_open.gif" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="../reference/figures/get_app_open.gif" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
 <ul>
-<li><p>If the app is already downloaded, the files are updated with the
-latest commit to the branch.</p></li>
-<li><p><code><a href="../reference/get_app.html">get_app()</a></code> has the shortest call stack.
-<code>git_clone()</code> downloads the branch, and
-<code>openProject()</code> opens it when
-<code>open = TRUE</code>:</p></li>
+<li><p>If the app is already downloaded, the files are updated with the latest commit to the branch.</p></li>
+<li><p><code><a href="../reference/get_app.html">get_app()</a></code> has the shortest call stack. <code>git_clone()</code> downloads the branch, and <code>openProject()</code> opens it when <code>open = TRUE</code>:</p></li>
 </ul>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"R"</span>, root <span class="op">=</span> <span class="st">"get_app"</span>,</span>
 <span>  include_ns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gert"</span>, <span class="st">"rstudioapi"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="cell">
 <pre><code><span><span class="co">#&gt; █─get_app</span></span>
 <span><span class="co">#&gt; ├─git_clone</span></span>
 <span><span class="co">#&gt; └─openProject</span></span></code></pre>
 </div>
-<div class="section level2">
-<h2 id="helper-functions">Helper functions<a class="anchor" aria-label="anchor" href="#helper-functions"></a>
+</section><section class="level2"><h2 id="helper-functions">Helper functions<a class="anchor" aria-label="anchor" href="#helper-functions"></a>
 </h2>
-<p>Not every folder with a <code>DESCRIPTION</code> file is an R
-package, and not every <code>.Rproj</code> file is configured for
-package development. <code><a href="../reference/is_r_package.html">is_r_package()</a></code> checks both. Consider
-the three folders below:</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>path/to/pkg</span>
-<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>├── DESCRIPTION</span>
-<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>└── pkg.Rproj</span></code></pre></div>
-<div class="sourceCode" id="cb17"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a>path/to/app</span>
-<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>├── DESCRIPTION</span>
-<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>└── app.Rproj</span></code></pre></div>
-<div class="sourceCode" id="cb18"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>path/to/project</span>
-<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>└── project.Rproj</span></code></pre></div>
-<p>If the folder contains an R package, <code><a href="../reference/is_r_package.html">is_r_package()</a></code>
-returns <code>TRUE</code>.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<p>Not every folder with a <code>DESCRIPTION</code> file is an R package, and not every <code>.Rproj</code> file is configured for package development. <code><a href="../reference/is_r_package.html">is_r_package()</a></code> checks both. Consider the three folders below:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>path/to/pkg</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>├── DESCRIPTION</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>└── pkg.Rproj</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>path/to/app</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>├── DESCRIPTION</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>└── app.Rproj</span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>path/to/project</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>└── project.Rproj</span></code></pre></div>
+<p>If the folder contains an R package, <code><a href="../reference/is_r_package.html">is_r_package()</a></code> returns <code>TRUE</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/is_r_package.html">is_r_package</a></span><span class="op">(</span>path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"pkg"</span>, package <span class="op">=</span> <span class="st">"shinypak"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
-<p>Setting <code>verbose = TRUE</code> prints the details of each
-check:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+</div>
+<p>Setting <code>verbose = TRUE</code> prints the details of each check:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/is_r_package.html">is_r_package</a></span><span class="op">(</span></span>
 <span>  path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"pkg"</span>, package <span class="op">=</span> <span class="st">"shinypak"</span><span class="op">)</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Package found!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Version found!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> License found!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Description found!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Title found!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Authors@R or Author/Maintainer found!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> BuildType found!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> PackageUseDevtools found!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> PackageInstallArgs found!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> '/home/runner/work/_temp/Library/shinypak/pkg' is an R package (RS build tools configured)</span></span>
+<span><span class="co">#&gt; ✔ Package found!</span></span>
+<span><span class="co">#&gt; ✔ Version found!</span></span>
+<span><span class="co">#&gt; ✔ License found!</span></span>
+<span><span class="co">#&gt; ✔ Description found!</span></span>
+<span><span class="co">#&gt; ✔ Title found!</span></span>
+<span><span class="co">#&gt; ✔ Authors@R or Author/Maintainer found!</span></span>
+<span><span class="co">#&gt; ✔ BuildType found!</span></span>
+<span><span class="co">#&gt; ✔ PackageUseDevtools found!</span></span>
+<span><span class="co">#&gt; ✔ PackageInstallArgs found!</span></span>
+<span><span class="co">#&gt; ✔ '/home/runner/work/_temp/Library/shinypak/pkg' is an R package (RS build tools configured)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
-<p>The verbose output tells you what’s missing, not just whether the
-check failed. Consider the <code>app</code> folder, which has both a
-<code>DESCRIPTION</code> and an <code>.Rproj</code> file:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+</div>
+<p>The verbose output tells you what’s missing, not just whether the check failed. Consider the <code>app</code> folder, which has both a <code>DESCRIPTION</code> and an <code>.Rproj</code> file:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/is_r_package.html">is_r_package</a></span><span class="op">(</span></span>
 <span>    path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"app"</span>, package <span class="op">=</span> <span class="st">"shinypak"</span><span class="op">)</span>,</span>
 <span>    verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Package not in DESCRIPTION!</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Version not in DESCRIPTION!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> License found!</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Description not in DESCRIPTION!</span></span>
-<span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> Title found!</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Authors@R or Author/Maintainer not in DESCRIPTION!</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> BuildType not in .Rproj!</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> PackageUseDevtools not in .Rproj!</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> PackageInstallArgs not in .Rproj!</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> '/home/runner/work/_temp/Library/shinypak/app' is not an R package (no RS build tools configured)</span></span>
+<span><span class="co">#&gt; ✖ Package not in DESCRIPTION!</span></span>
+<span><span class="co">#&gt; ✖ Version not in DESCRIPTION!</span></span>
+<span><span class="co">#&gt; ✔ License found!</span></span>
+<span><span class="co">#&gt; ✖ Description not in DESCRIPTION!</span></span>
+<span><span class="co">#&gt; ✔ Title found!</span></span>
+<span><span class="co">#&gt; ✖ Authors@R or Author/Maintainer not in DESCRIPTION!</span></span>
+<span><span class="co">#&gt; ✖ BuildType not in .Rproj!</span></span>
+<span><span class="co">#&gt; ✖ PackageUseDevtools not in .Rproj!</span></span>
+<span><span class="co">#&gt; ✖ PackageInstallArgs not in .Rproj!</span></span>
+<span><span class="co">#&gt; ✖ '/home/runner/work/_temp/Library/shinypak/app' is not an R package (no RS build tools configured)</span></span>
 <span><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
-<p>The output above tells us <code>app</code> is missing fields from its
-<code>DESCRIPTION</code>, and its <code>.Rproj</code> file isn’t
-configured with RStudio’s build tools.</p>
-<div class="section level3">
-<h3 id="what-is_r_package-calls">What <code>is_r_package()</code> calls<a class="anchor" aria-label="anchor" href="#what-is_r_package-calls"></a>
+</div>
+<p>The output above tells us <code>app</code> is missing fields from its <code>DESCRIPTION</code>, and its <code>.Rproj</code> file isn’t configured with RStudio’s build tools.</p>
+<section class="level3"><h3 id="what-is_r_package-calls">What <code>is_r_package()</code> calls<a class="anchor" aria-label="anchor" href="#what-is_r_package-calls"></a>
 </h3>
-<p>The call stack for <code><a href="../reference/is_r_package.html">is_r_package()</a></code> shows the two checks.
-<code><a href="../reference/is_pkg_description.html">is_pkg_description()</a></code> reads the <code>DESCRIPTION</code>
-file, <code><a href="../reference/is_pkg_rproj.html">is_pkg_rproj()</a></code> reads the <code>.Rproj</code> file,
-and both search for fields with <code><a href="../reference/check_text_field.html">check_text_field()</a></code>:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<p>The call stack for <code><a href="../reference/is_r_package.html">is_r_package()</a></code> shows the two checks. <code><a href="../reference/is_pkg_description.html">is_pkg_description()</a></code> reads the <code>DESCRIPTION</code> file, <code><a href="../reference/is_pkg_rproj.html">is_pkg_rproj()</a></code> reads the <code>.Rproj</code> file, and both search for fields with <code><a href="../reference/check_text_field.html">check_text_field()</a></code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">stackcallr</span><span class="fu">::</span><span class="fu"><a href="https://mjfrigaard.github.io/stackcallr/reference/call_tree_dir.html" class="external-link">call_tree_dir</a></span><span class="op">(</span><span class="st">"R"</span>, root <span class="op">=</span> <span class="st">"is_r_package"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="cell">
 <pre><code><span><span class="co">#&gt; █─is_r_package</span></span>
 <span><span class="co">#&gt; ├─█─is_pkg_description</span></span>
 <span><span class="co">#&gt; │ └─check_text_field</span></span>
 <span><span class="co">#&gt; └─█─is_pkg_rproj</span></span>
 <span><span class="co">#&gt;   └─check_text_field</span></span></code></pre>
 </div>
-</div>
-<div class="section level2">
-<h2 id="lookup-table">Lookup table<a class="anchor" aria-label="anchor" href="#lookup-table"></a>
+</section></section><section class="level2"><h2 id="lookup-table">Lookup table<a class="anchor" aria-label="anchor" href="#lookup-table"></a>
 </h2>
-<p><code>topic_lookup</code> connects each <code>branch</code> to its
-<code>part</code> and <code>chapter</code> in the book:</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<p><code>topic_lookup</code> connects each <code>branch</code> to its <code>part</code> and <code>chapter</code> in the book:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">topic_lookup</span></span></code></pre></div>
-<table class="table">
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table caption-top">
 <colgroup>
-<col width="26%">
-<col width="14%">
-<col width="58%">
+<col style="width: 26%">
+<col style="width: 14%">
+<col style="width: 58%">
 </colgroup>
 <thead><tr class="header">
-<th align="left">branch</th>
-<th align="left">part</th>
-<th align="left">chapter</th>
+<th style="text-align: left;">branch</th>
+<th style="text-align: left;">part</th>
+<th style="text-align: left;">chapter</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">02.1_shiny-app</td>
-<td align="left">Intro</td>
-<td align="left">Shiny</td>
+<td style="text-align: left;">02.1_shiny-app</td>
+<td style="text-align: left;">Intro</td>
+<td style="text-align: left;">Shiny</td>
 </tr>
 <tr class="even">
-<td align="left">02.2_movies-app</td>
-<td align="left">Intro</td>
-<td align="left">Shiny</td>
+<td style="text-align: left;">02.2_movies-app</td>
+<td style="text-align: left;">Intro</td>
+<td style="text-align: left;">Shiny</td>
 </tr>
 <tr class="odd">
-<td align="left">02.3_proj-app</td>
-<td align="left">Intro</td>
-<td align="left">Shiny</td>
+<td style="text-align: left;">02.3_proj-app</td>
+<td style="text-align: left;">Intro</td>
+<td style="text-align: left;">Shiny</td>
 </tr>
 <tr class="even">
-<td align="left">03.1_description</td>
-<td align="left">Intro</td>
-<td align="left">Packages</td>
+<td style="text-align: left;">03.1_description</td>
+<td style="text-align: left;">Intro</td>
+<td style="text-align: left;">Packages</td>
 </tr>
 <tr class="odd">
-<td align="left">03.2_rproj</td>
-<td align="left">Intro</td>
-<td align="left">Packages</td>
+<td style="text-align: left;">03.2_rproj</td>
+<td style="text-align: left;">Intro</td>
+<td style="text-align: left;">Packages</td>
 </tr>
 <tr class="even">
-<td align="left">03.3_create-package</td>
-<td align="left">Intro</td>
-<td align="left">Packages</td>
+<td style="text-align: left;">03.3_create-package</td>
+<td style="text-align: left;">Intro</td>
+<td style="text-align: left;">Packages</td>
 </tr>
 <tr class="odd">
-<td align="left">04_devtools</td>
-<td align="left">Intro</td>
-<td align="left">Development</td>
+<td style="text-align: left;">04_devtools</td>
+<td style="text-align: left;">Intro</td>
+<td style="text-align: left;">Development</td>
 </tr>
 <tr class="even">
-<td align="left">05_roxygen2</td>
-<td align="left">App-packages</td>
-<td align="left">Documentation</td>
+<td style="text-align: left;">05_roxygen2</td>
+<td style="text-align: left;">App-packages</td>
+<td style="text-align: left;">Documentation</td>
 </tr>
 <tr class="odd">
-<td align="left">06.1_exports</td>
-<td align="left">App-packages</td>
-<td align="left">Dependencies</td>
+<td style="text-align: left;">06.1_exports</td>
+<td style="text-align: left;">App-packages</td>
+<td style="text-align: left;">Dependencies</td>
 </tr>
 <tr class="even">
-<td align="left">06.2_imports</td>
-<td align="left">App-packages</td>
-<td align="left">Dependencies</td>
+<td style="text-align: left;">06.2_imports</td>
+<td style="text-align: left;">App-packages</td>
+<td style="text-align: left;">Dependencies</td>
 </tr>
 <tr class="odd">
-<td align="left">07_data</td>
-<td align="left">App-packages</td>
-<td align="left">Data</td>
+<td style="text-align: left;">07_data</td>
+<td style="text-align: left;">App-packages</td>
+<td style="text-align: left;">Data</td>
 </tr>
 <tr class="even">
-<td align="left">08_launch</td>
-<td align="left">App-packages</td>
-<td align="left">Launch</td>
+<td style="text-align: left;">08_launch</td>
+<td style="text-align: left;">App-packages</td>
+<td style="text-align: left;">Launch</td>
 </tr>
 <tr class="odd">
-<td align="left">09_inst</td>
-<td align="left">App-packages</td>
-<td align="left">External files</td>
+<td style="text-align: left;">09_inst</td>
+<td style="text-align: left;">App-packages</td>
+<td style="text-align: left;">External files</td>
 </tr>
 <tr class="even">
-<td align="left">10_debugger</td>
-<td align="left">Debugging</td>
-<td align="left">Debugging in Positron/RStudio</td>
+<td style="text-align: left;">10_debugger</td>
+<td style="text-align: left;">Debugging</td>
+<td style="text-align: left;">Debugging in Positron/RStudio</td>
 </tr>
 <tr class="odd">
-<td align="left">11_debug-print</td>
-<td align="left">Debugging</td>
-<td align="left">Print debugging methods</td>
+<td style="text-align: left;">11_debug-print</td>
+<td style="text-align: left;">Debugging</td>
+<td style="text-align: left;">Print debugging methods</td>
 </tr>
 <tr class="even">
-<td align="left">12.1_debug-mods</td>
-<td align="left">Debugging</td>
-<td align="left">Debugging modules</td>
+<td style="text-align: left;">12.1_debug-mods</td>
+<td style="text-align: left;">Debugging</td>
+<td style="text-align: left;">Debugging modules</td>
 </tr>
 <tr class="odd">
-<td align="left">12.2_mod-comms</td>
-<td align="left">Debugging</td>
-<td align="left">Debugging module communication</td>
+<td style="text-align: left;">12.2_mod-comms</td>
+<td style="text-align: left;">Debugging</td>
+<td style="text-align: left;">Debugging module communication</td>
 </tr>
 <tr class="even">
-<td align="left">13_logging</td>
-<td align="left">Debugging</td>
-<td align="left">Logging app behaviors</td>
+<td style="text-align: left;">13_logging</td>
+<td style="text-align: left;">Debugging</td>
+<td style="text-align: left;">Logging app behaviors</td>
 </tr>
 <tr class="odd">
-<td align="left">14_tests_suite</td>
-<td align="left">Tests</td>
-<td align="left">Building testthat test suite</td>
+<td style="text-align: left;">14_tests_suite</td>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;">Building testthat test suite</td>
 </tr>
 <tr class="even">
-<td align="left">15_specs</td>
-<td align="left">Tests</td>
-<td align="left">Test specifications</td>
+<td style="text-align: left;">15_specs</td>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;">Test specifications</td>
 </tr>
 <tr class="odd">
-<td align="left">16.1_test-help</td>
-<td align="left">Tests</td>
-<td align="left">Using ensure to help write tests</td>
+<td style="text-align: left;">16.1_test-help</td>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;">Using ensure to help write tests</td>
 </tr>
 <tr class="even">
-<td align="left">16.2_test-data</td>
-<td align="left">Tests</td>
-<td align="left">Storing and using test data</td>
+<td style="text-align: left;">16.2_test-data</td>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;">Storing and using test data</td>
 </tr>
 <tr class="odd">
-<td align="left">16.3_test-logger</td>
-<td align="left">Tests</td>
-<td align="left">Writing a test logging helper function</td>
+<td style="text-align: left;">16.3_test-logger</td>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;">Writing a test logging helper function</td>
 </tr>
 <tr class="even">
-<td align="left">16.4_test-snapshots</td>
-<td align="left">Tests</td>
-<td align="left">Test snapshots</td>
+<td style="text-align: left;">16.4_test-snapshots</td>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;">Test snapshots</td>
 </tr>
 <tr class="odd">
-<td align="left">17_test-modules</td>
-<td align="left">Tests</td>
-<td align="left">Testing modules</td>
+<td style="text-align: left;">17_test-modules</td>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;">Testing modules</td>
 </tr>
 <tr class="even">
-<td align="left">18_test-system</td>
-<td align="left">Tests</td>
-<td align="left">System tests</td>
+<td style="text-align: left;">18_test-system</td>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;">System tests</td>
 </tr>
 <tr class="odd">
-<td align="left">18.1_non-pkg-tests</td>
-<td align="left">Tests</td>
-<td align="left">Apps outside a package</td>
+<td style="text-align: left;">18.1_non-pkg-tests</td>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;">Apps outside a package</td>
 </tr>
 <tr class="even">
-<td align="left">19_shinyappsio</td>
-<td align="left">Deploy</td>
-<td align="left">Deploy to shinyapps.io</td>
+<td style="text-align: left;">19_shinyappsio</td>
+<td style="text-align: left;">Deploy</td>
+<td style="text-align: left;">Deploy to shinyapps.io</td>
 </tr>
 <tr class="odd">
-<td align="left">20_docker</td>
-<td align="left">Deploy</td>
-<td align="left">Deploying with Docker</td>
+<td style="text-align: left;">20_docker</td>
+<td style="text-align: left;">Deploy</td>
+<td style="text-align: left;">Deploying with Docker</td>
 </tr>
 <tr class="even">
-<td align="left">21.1_gha-style</td>
-<td align="left">Deploy</td>
-<td align="left">Deploying with GitHub Actions (styling code)</td>
+<td style="text-align: left;">21.1_gha-style</td>
+<td style="text-align: left;">Deploy</td>
+<td style="text-align: left;">Deploying with GitHub Actions (styling code)</td>
 </tr>
 <tr class="odd">
-<td align="left">21.2_gha-shiny-deploy</td>
-<td align="left">Deploy</td>
-<td align="left">Deploying shiny app with GitHub Actions</td>
+<td style="text-align: left;">21.2_gha-shiny-deploy</td>
+<td style="text-align: left;">Deploy</td>
+<td style="text-align: left;">Deploying shiny app with GitHub Actions</td>
 </tr>
 <tr class="even">
-<td align="left">21.3_gha-shiny-docker</td>
-<td align="left">Deploy</td>
-<td align="left">Deploying shiny app with Docker and GitHub Actions</td>
+<td style="text-align: left;">21.3_gha-shiny-docker</td>
+<td style="text-align: left;">Deploy</td>
+<td style="text-align: left;">Deploying shiny app with Docker and GitHub Actions</td>
 </tr>
 <tr class="odd">
-<td align="left">22_webr</td>
-<td align="left">Deploy</td>
-<td align="left">Deploying with webR and shinylive</td>
+<td style="text-align: left;">22_webr</td>
+<td style="text-align: left;">Deploy</td>
+<td style="text-align: left;">Deploying with webR and shinylive</td>
 </tr>
 <tr class="even">
-<td align="left">23.1_shinyelectron</td>
-<td align="left">Deploy</td>
-<td align="left">Desktop apps with shinyelectron</td>
+<td style="text-align: left;">23.1_shinyelectron</td>
+<td style="text-align: left;">Deploy</td>
+<td style="text-align: left;">Desktop apps with shinyelectron</td>
 </tr>
 <tr class="odd">
-<td align="left">23.2_shinyelectron-dmg</td>
-<td align="left">Deploy</td>
-<td align="left">Building a macOS installer (.dmg)</td>
+<td style="text-align: left;">23.2_shinyelectron-dmg</td>
+<td style="text-align: left;">Deploy</td>
+<td style="text-align: left;">Building a macOS installer (.dmg)</td>
 </tr>
 <tr class="even">
-<td align="left">23.3_shinyelectron-deb</td>
-<td align="left">Deploy</td>
-<td align="left">Building a Linux installer (.deb)</td>
+<td style="text-align: left;">23.3_shinyelectron-deb</td>
+<td style="text-align: left;">Deploy</td>
+<td style="text-align: left;">Building a Linux installer (.deb)</td>
 </tr>
 <tr class="odd">
-<td align="left">24_pkgdown</td>
-<td align="left">Deploy</td>
-<td align="left">Deploying a package website</td>
+<td style="text-align: left;">24_pkgdown</td>
+<td style="text-align: left;">Deploy</td>
+<td style="text-align: left;">Deploying a package website</td>
 </tr>
 <tr class="even">
-<td align="left">25_golem</td>
-<td align="left">Frameworks</td>
-<td align="left">golem framework</td>
+<td style="text-align: left;">25_golem</td>
+<td style="text-align: left;">Frameworks</td>
+<td style="text-align: left;">golem framework</td>
 </tr>
 <tr class="odd">
-<td align="left">26_leprechaun</td>
-<td align="left">Frameworks</td>
-<td align="left">leprechaun framework</td>
+<td style="text-align: left;">26_leprechaun</td>
+<td style="text-align: left;">Frameworks</td>
+<td style="text-align: left;">leprechaun framework</td>
 </tr>
 <tr class="even">
-<td align="left">27_rhino</td>
-<td align="left">Frameworks</td>
-<td align="left">rhino framework</td>
+<td style="text-align: left;">27_rhino</td>
+<td style="text-align: left;">Frameworks</td>
+<td style="text-align: left;">rhino framework</td>
 </tr>
 <tr class="odd">
-<td align="left">28_llm-shiny-assist</td>
-<td align="left">Shiny &amp; LLMs</td>
-<td align="left">LLMs with Shiny Assistant</td>
+<td style="text-align: left;">28_llm-shiny-assist</td>
+<td style="text-align: left;">Shiny &amp; LLMs</td>
+<td style="text-align: left;">LLMs with Shiny Assistant</td>
 </tr>
 <tr class="even">
-<td align="left">29_llm-ellmer</td>
-<td align="left">Shiny &amp; LLMs</td>
-<td align="left">LLMs with ellmer package</td>
+<td style="text-align: left;">29_llm-ellmer</td>
+<td style="text-align: left;">Shiny &amp; LLMs</td>
+<td style="text-align: left;">LLMs with ellmer package</td>
 </tr>
 <tr class="odd">
-<td align="left">30_llm-chores</td>
-<td align="left">Shiny &amp; LLMs</td>
-<td align="left">LLMs with chores package</td>
+<td style="text-align: left;">30_llm-chores</td>
+<td style="text-align: left;">Shiny &amp; LLMs</td>
+<td style="text-align: left;">LLMs with chores package</td>
 </tr>
 <tr class="even">
-<td align="left">31_llm-gander</td>
-<td align="left">Shiny &amp; LLMs</td>
-<td align="left">LLMs with gander package</td>
+<td style="text-align: left;">31_llm-gander</td>
+<td style="text-align: left;">Shiny &amp; LLMs</td>
+<td style="text-align: left;">LLMs with gander package</td>
 </tr>
 <tr class="odd">
-<td align="left">32_llm-btw</td>
-<td align="left">Shiny &amp; LLMs</td>
-<td align="left">LLMs with btw package</td>
+<td style="text-align: left;">32_llm-btw</td>
+<td style="text-align: left;">Shiny &amp; LLMs</td>
+<td style="text-align: left;">LLMs with btw package</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="section level2">
-<h2 id="recap">Recap<a class="anchor" aria-label="anchor" href="#recap"></a>
-</h2>
-<p>The workflow is three functions: <code><a href="../reference/list_apps.html">list_apps()</a></code> finds the
-branch you want, <code><a href="../reference/launch.html">launch()</a></code> runs it, and
-<code><a href="../reference/get_app.html">get_app()</a></code> downloads it without running it.
-<code><a href="../reference/is_r_package.html">is_r_package()</a></code> confirms whether a folder is a package, an
-app, or just a project. The call stacks show that <code>gert</code> does
-the downloading, <code>shiny</code> and <code>pkgload</code> do the
-launching, and <code><a href="../reference/is_r_package.html">is_r_package()</a></code> decides which launch path an
-app takes.</p>
-<p>The source for every application is on a branch of the <a href="https://github.com/mjfrigaard/sap/branches/all" class="external-link"><code>sap</code>
-repository</a>, and each branch maps back to a chapter in <a href="https://mjfrigaard.github.io/shiny-app-pkgs/" class="external-link">Shiny
-App-Packages</a>.</p>
 </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section><section class="level2"><h2 id="recap">Recap<a class="anchor" aria-label="anchor" href="#recap"></a>
+</h2>
+<p>The workflow is three functions: <code><a href="../reference/list_apps.html">list_apps()</a></code> finds the branch you want, <code><a href="../reference/launch.html">launch()</a></code> runs it, and <code><a href="../reference/get_app.html">get_app()</a></code> downloads it without running it. <code><a href="../reference/is_r_package.html">is_r_package()</a></code> confirms whether a folder is a package, an app, or just a project. The call stacks show that <code>gert</code> does the downloading, <code>shiny</code> and <code>pkgload</code> do the launching, and <code><a href="../reference/is_r_package.html">is_r_package()</a></code> decides which launch path an app takes.</p>
+<p>The source for every application is on a branch of the <a href="https://github.com/mjfrigaard/sap/branches/all" class="external-link"><code>sap</code> repository</a>, and each branch maps back to a chapter in <a href="https://mjfrigaard.github.io/shiny-app-pkgs/" class="external-link">Shiny App-Packages</a>.</p>
+</section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

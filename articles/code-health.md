@@ -20,93 +20,93 @@ and the internet check are mocked so no test touches the network.
 Run the tests, then measure line coverage with `covr`:
 
 ``` r
-testthat::test_local("..", reporter = "summary")
+testthat::test_local("..", reporter = "summary", stop_on_failure = FALSE)
 #> check_text_field:
 #> checking 'Version: 1.0' field
 #> i 'Version: 1.0' field found
-#> v 'Version: 1.0' field found [18ms]
+#> v 'Version: 1.0' field found [12ms]
 #> 
 #> ....
 #> checking 'BuildType' field
 #> i 'BuildType' field found
-#> v 'BuildType' field found [15ms]
+#> v 'BuildType' field found [9ms]
 #> 
 #> ..
 #> checking 'PackageCheckArgs' field
 #> i 'PackageCheckArgs' field not found
-#> v 'PackageCheckArgs' field not found [6ms]
+#> v 'PackageCheckArgs' field not found [4ms]
 #> 
 #> .
 #> data: ....................
 #> get_app:
 #> getting 'test-app'
 #> i downloading 'test-app'
+#> v downloading 'test-app' [4ms]
+#> 
+#> i got 'test-app'
+#> v got 'test-app' [11ms]
+#> 
+#> ..
+#> getting 'test-app'
+#> i downloading 'test-app'
 #> v downloading 'test-app' [6ms]
 #> 
 #> i got 'test-app'
-#> v got 'test-app' [16ms]
-#> 
-#> ..
-#> getting 'test-app'
-#> i downloading 'test-app'
-#> v downloading 'test-app' [10ms]
-#> 
-#> i got 'test-app'
-#> v got 'test-app' [13ms]
-#> 
-#> ...
-#> getting 'test-app'
-#> i downloading 'test-app'
-#> v downloading 'test-app' [10ms]
-#> 
-#> i opening 'test-app' in new session
-#> v opening 'test-app' in new session [13ms]
-#> 
-#> i got 'test-app'
-#> v got 'test-app' [12ms]
-#> 
-#> ..
-#> getting 'test-app'
-#> i downloading 'test-app'
-#> v downloading 'test-app' [7ms]
-#> 
-#> i opening 'test-app' in new session
-#> v opening 'test-app' in new session [13ms]
-#> 
-#> i got 'test-app'
-#> v got 'test-app' [12ms]
-#> 
-#> .
-#> getting 'test-app'
-#> i downloading 'test-app'
-#> x downloading 'test-app' [101ms]
+#> v got 'test-app' [8ms]
 #> 
 #> ...
 #> getting 'test-app'
 #> i downloading 'test-app'
 #> v downloading 'test-app' [6ms]
 #> 
+#> i opening 'test-app' in new session
+#> v opening 'test-app' in new session [8ms]
+#> 
 #> i got 'test-app'
-#> v got 'test-app' [16ms]
+#> v got 'test-app' [8ms]
+#> 
+#> ..
+#> getting 'test-app'
+#> i downloading 'test-app'
+#> v downloading 'test-app' [4ms]
+#> 
+#> i opening 'test-app' in new session
+#> v opening 'test-app' in new session [8ms]
+#> 
+#> i got 'test-app'
+#> v got 'test-app' [10ms]
 #> 
 #> .
 #> getting 'test-app'
 #> i downloading 'test-app'
-#> v downloading 'test-app' [6ms]
+#> x downloading 'test-app' [68ms]
+#> 
+#> ...
+#> getting 'test-app'
+#> i downloading 'test-app'
+#> v downloading 'test-app' [4ms]
+#> 
+#> i got 'test-app'
+#> v got 'test-app' [11ms]
+#> 
+#> .
+#> getting 'test-app'
+#> i downloading 'test-app'
+#> v downloading 'test-app' [4ms]
 #> 
 #> i updating 'test-app'
-#> v updating 'test-app' [16ms]
+#> v updating 'test-app' [11ms]
 #> 
 #> i got 'test-app'
-#> v got 'test-app' [12ms]
+#> v got 'test-app' [8ms]
 #> 
 #> ..
 #> getting 'test-app'
 #> i downloading 'test-app'
-#> v downloading 'test-app' [6ms]
+#> v downloading 'test-app' [4ms]
 #> 
 #> i got 'test-app'
-#> v got 'test-app' [12ms]
+#> v got 'test-app' [8ms]
 #> 
 #> ..
 #> is_pkg_description: .
@@ -149,13 +149,13 @@ testthat::test_local("..", reporter = "summary")
 #> v PackageInstallArgs found!
 #> v '/home/runner/work/shinypak/shinypak/inst/pkg' is an R package (RS build tools configured)
 #> .
-#> x '/tmp/RtmpNRWub2/file23ef2a8ed8b4' is not an R package (no DESCRIPTION file found)
+#> x '/tmp/Rtmp6JlQCx/file23785c249e1f' is not an R package (no DESCRIPTION file found)
 #> .
-#> x '/tmp/RtmpNRWub2/file23ef2a8ed8b4' is not an R package (no DESCRIPTION file found)
+#> x '/tmp/Rtmp6JlQCx/file23785c249e1f' is not an R package (no DESCRIPTION file found)
 #> .
-#> v '/tmp/RtmpNRWub2/file23ef1c5927e1' is an R package (DESCRIPTION found, no .Rproj)
+#> v '/tmp/Rtmp6JlQCx/file2378253a457a' is an R package (DESCRIPTION found, no .Rproj)
 #> .
-#> x '/tmp/RtmpNRWub2/file23ef111f06e3' is not an R package (invalid DESCRIPTION, no .Rproj)
+#> x '/tmp/Rtmp6JlQCx/file237817a015c1' is not an R package (invalid DESCRIPTION, no .Rproj)
 #> ...
 #> v Package found!
 #> v Version found!

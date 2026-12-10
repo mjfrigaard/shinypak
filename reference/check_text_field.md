@@ -36,7 +36,7 @@ shinypak:::check_text_field(pkg_rproj, "BuildType")
 shinypak:::check_text_field(pkg_rproj, "BuildType", verbose = TRUE)
 #> checking 'BuildType' field
 #> ℹ 'BuildType' field found
-#> ✔ 'BuildType' field found [11ms]
+#> ✔ 'BuildType' field found [5ms]
 #> 
 #> [1] TRUE
 ```
