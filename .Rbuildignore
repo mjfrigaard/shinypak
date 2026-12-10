@@ -8,7 +8,7 @@
 ^data-raw$
 ^dev$
 ^\.positai$
-^\.claude$
 ^_stash\.R$
 ^\.Rhistory$
 ^vignettes/articles$
+^vignettes/\.quarto$

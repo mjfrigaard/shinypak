@@ -1,0 +1,74 @@
+---
+title: "Code health"
+vignette: >
+  %\VignetteIndexEntry{Code health}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Run the tests and coverage only when pkgdown builds the site, so
+# R CMD check does not run the whole suite again.
+run_tests <- identical(Sys.getenv("IN_PKGDOWN"), "true") &&
+  requireNamespace("covr", quietly = TRUE)
+knitr::opts_chunk$set(eval = run_tests)
+```
+
+```{r}
+#| label: not-run
+#| eval: !expr '!run_tests'
+#| echo: false
+#| results: asis
+cat("> This vignette was built outside pkgdown, so the tests and coverage did not run.\n")
+```
+
+## Tests
+
+The unit tests (`testthat`) are in `tests/testthat/`, one test file for each file in `R/`. The tests cover the package checks (`is_r_package()`, `is_pkg_description()`, `is_pkg_rproj()`), the text and data helpers, `list_apps()`, `get_app()`, and `launch()`. Fixture files stand in for DESCRIPTION and .Rproj files, temporary directories hold the cloned apps, and `gert::git_clone()` and the internet check are mocked so no test touches the network.
+
+Run the tests, then measure line coverage with `covr`:
+
+```{r}
+#| label: test_local
+testthat::test_local("..", reporter = "summary")
+```
+
+```{r}
+#| label: package_coverage
+cov <- covr::package_coverage("..")
+cov
+```
+
+```{r}
+#| label: zero_coverage
+covr::zero_coverage(cov)
+```
+
+Write the coverage as a markdown table:
+
+```{r}
+#| label: coverage_to_markdown
+#| results: asis
+cat(covr::coverage_to_markdown(cov), sep = "\n")
+```
+
+Add branch coverage to see which branches of each `if` and `switch()` the tests take:
+
+```{r}
+#| label: branch_coverage
+options(covr.branch_coverage = TRUE)
+cov <- covr::package_coverage("..")
+```
+
+```{r}
+#| label: tally_coverage
+knitr::kable(covr::tally_coverage(cov, by = "branch"), row.names = FALSE)
+```
+
+`vignette("code-complexity")` covers the size and complexity of the code.
