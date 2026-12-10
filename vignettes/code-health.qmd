@@ -36,7 +36,7 @@ Run the tests, then measure line coverage with `covr`:
 
 ```{r}
 #| label: test_local
-testthat::test_local("..", reporter = "summary")
+testthat::test_local("..", reporter = "summary", stop_on_failure = FALSE)
 ```
 
 ```{r}

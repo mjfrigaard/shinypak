@@ -1,13 +1,14 @@
 ---
 title: "shinypak"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{shinypak}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r setup, include = FALSE}
+```{r}
+#| label: setup
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -35,12 +36,14 @@ After authenticating with GitHub, a typical workflow with `shinypak` has five st
 
 1. Install and load the package:
 
-```{r eval=FALSE}
+```{r}
+#| eval: false
 install.packages('pak')
 pak::pak("mjfrigaard/shinypak", force = TRUE)
 ```
 
-```{r pkg}
+```{r}
+#| label: pkg
 library(shinypak)
 ```
 
@@ -58,23 +61,28 @@ list_apps(regex = "proj-app")
 
    * `list_apps()` makes a bare clone of `sap` (branch names and commit history, no files) with `git_clone_bare()`, then reads the branches with `gert::git_branch_list()`. The call stack below shows both steps:
 
-```{r eval=FALSE}
+```{r}
+#| eval: false
 stackcallr::call_tree_dir("R", root = "list_apps", include_ns = "gert")
 ```
 
-```{r echo=FALSE, eval=has_stackcallr}
+```{r}
+#| echo: false
+#| eval: !expr has_stackcallr
 stackcallr::call_tree_dir("../R", root = "list_apps", include_ns = "gert")
 ```
 
 4. To launch an app from the [Shiny App-Packages book](https://mjfrigaard.github.io/shiny-app-pkgs/), supply the name of the branch to `launch()`:
 
-```{r , eval=FALSE}
+```{r}
+#| eval: false
 launch(app = "<branch>")
 ```
 
    * For example, the `02.3_proj-app` branch comes from the [early chapters of Shiny App-Packages](https://mjfrigaard.github.io/shiny-app-pkgs/shiny.html#sec-shiny-folders), so the app isn't quite an app-package yet:
 
-```{r , eval=FALSE}
+```{r}
+#| eval: false
 launch(app = "02.3_proj-app")
 ```
 
@@ -89,39 +97,56 @@ launch(app = "02.3_proj-app")
 
    * If the branch stores an app-package, `launch()` loads the package and then launches the application:
 
-```{r launch, echo=FALSE, out.width='100%', fig.align='center'}
+```{r}
+#| label: launch
+#| echo: false
+#| out-width: 100%
+#| fig-align: center
 knitr::include_graphics("../man/figures/launch_02.3_app.gif")
 ```
 
    * The call stack for `launch()` shows where each path goes. `get_app()` downloads the branch, and `is_r_package()` decides how it runs: app-packages are loaded with `load_all()` and run with `runApp()`, and plain apps run with `shinyAppDir()`:
 
-```{r eval=FALSE}
+```{r}
+#| eval: false
 stackcallr::call_tree_dir("R", root = "launch",
   include_ns = c("gert", "shiny", "pkgload"))
 ```
 
-```{r echo=FALSE, eval=has_stackcallr}
+```{r}
+#| echo: false
+#| eval: !expr has_stackcallr
 stackcallr::call_tree_dir("../R", root = "launch",
   include_ns = c("gert", "shiny", "pkgload"))
 ```
 
 5. If you'd prefer to download the application without launching it, call `get_app()`. The branch is downloaded into your current working directory:
 
-```{r , eval=FALSE}
+```{r}
+#| eval: false
 get_app(app = "05_roxygen2")
 ```
 
-```{r get_app, echo=FALSE, out.width='100%', fig.align='center'}
+```{r}
+#| label: get_app
+#| echo: false
+#| out-width: 100%
+#| fig-align: center
 knitr::include_graphics("../man/figures/get_app.gif")
 ```
 
    * Supply `open = TRUE` to open the new project in a fresh IDE session:
 
-```{r , eval=FALSE}
+```{r}
+#| eval: false
 get_app(app = "05_roxygen2", open = TRUE)
 ```
 
-```{r get_app_open, echo=FALSE, out.width='100%', fig.align='center'}
+```{r}
+#| label: get_app_open
+#| echo: false
+#| out-width: 100%
+#| fig-align: center
 knitr::include_graphics("../man/figures/get_app_open.gif")
 ```
 
@@ -129,12 +154,15 @@ knitr::include_graphics("../man/figures/get_app_open.gif")
 
    * `get_app()` has the shortest call stack. `git_clone()` downloads the branch, and `openProject()` opens it when `open = TRUE`:
 
-```{r eval=FALSE}
+```{r}
+#| eval: false
 stackcallr::call_tree_dir("R", root = "get_app",
   include_ns = c("gert", "rstudioapi"))
 ```
 
-```{r echo=FALSE, eval=has_stackcallr}
+```{r}
+#| echo: false
+#| eval: !expr has_stackcallr
 stackcallr::call_tree_dir("../R", root = "get_app",
   include_ns = c("gert", "rstudioapi"))
 ```
@@ -162,13 +190,15 @@ path/to/project
 
 If the folder contains an R package, `is_r_package()` returns `TRUE`.
 
-```{r , eval=TRUE}
+```{r}
+#| eval: true
 is_r_package(path = system.file("pkg", package = "shinypak"))
 ```
 
 Setting `verbose = TRUE` prints the details of each check:
 
-```{r , eval=TRUE}
+```{r}
+#| eval: true
 is_r_package(
   path = system.file("pkg", package = "shinypak"),
   verbose = TRUE)
@@ -188,11 +218,14 @@ The output above tells us `app` is missing fields from its `DESCRIPTION`, and it
 
 The call stack for `is_r_package()` shows the two checks. `is_pkg_description()` reads the `DESCRIPTION` file, `is_pkg_rproj()` reads the `.Rproj` file, and both search for fields with `check_text_field()`:
 
-```{r eval=FALSE}
+```{r}
+#| eval: false
 stackcallr::call_tree_dir("R", root = "is_r_package")
 ```
 
-```{r echo=FALSE, eval=has_stackcallr}
+```{r}
+#| echo: false
+#| eval: !expr has_stackcallr
 stackcallr::call_tree_dir("../R", root = "is_r_package")
 ```
 
@@ -200,11 +233,14 @@ stackcallr::call_tree_dir("../R", root = "is_r_package")
 
 `topic_lookup` connects each `branch` to its `part` and `chapter` in the book:
 
-```{r topic_lookup, eval=FALSE}
+```{r}
+#| label: topic_lookup
+#| eval: false
 topic_lookup
 ```
 
-```{r, echo=FALSE}
+```{r}
+#| echo: false
 knitr::kable(topic_lookup)
 ```
 
