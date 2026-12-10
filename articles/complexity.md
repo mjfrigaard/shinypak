@@ -42,8 +42,8 @@ file near the top is dense; a long one is a candidate to split.
 |:---------------------|-----:|---------:|-----------:|--------:|
 | is_r_package.R       |   31 |       30 |         16 |    0.78 |
 | is_pkg_description.R |   33 |       29 |          8 |    0.75 |
-| deprecated.R         |   20 |        1 |          8 |    1.00 |
 | check_text_field.R   |   20 |       15 |          8 |    0.86 |
+| deprecated.R         |   20 |        1 |          8 |    1.00 |
 | launch.R             |   36 |       22 |          6 |    0.92 |
 | list_apps.R          |   41 |       49 |          5 |    0.81 |
 | get_app.R            |   54 |       46 |          4 |    0.76 |
