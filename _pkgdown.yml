@@ -3,33 +3,35 @@ url: https://mjfrigaard.github.io/shinypak/
 template:
   bootstrap: 5
   light-switch: true
-  theme: arrow-light
-  theme-dark: arrow-dark
+  theme: a11y-light
+  theme-dark: a11y-dark
   bslib:
-    # No-Risk Planet palette (Imagination, March 1955)
-    primary:   "#E40802"   # Jumpsuit Red, links and buttons
-    secondary: "#312F54"   # Robot Indigo
-    info:      "#312F54"   # Robot Indigo
-    warning:   "#E6703D"   # Solar Foods Orange
-    danger:    "#7E0705"   # Oxblood
     # light mode
-    body-bg:          "#FFFFFF"   # White
-    body-color:       "#312F54"   # Robot Indigo
-    headings-color:   "#7E0705"   # Oxblood
-    link-hover-color: "#7E0705"   # Oxblood
-    code-color:       "#7E0705"   # Oxblood
-    code-bg:          "#FBF3EA"   # Chrome Cream, softened
-    navbar-light-bg:  "#FBF3EA"   # Chrome Cream, softened
+    body-bg:    "#FBF7EE"   # paper (cream tint)
+    body-color: "#3E2A1E"   # chocolate brown
+    primary:    "#2A6F77"   # teal: links, buttons
+    secondary:  "#6B5A4C"   # muted brown
+    success:    "#4A7A49"   # avocado (darkened for text)
+    info:       "#2A6F77"   # teal
+    warning:    "#E8A33D"   # harvest gold
+    danger:     "#B83A4B"   # brick red
+    navbar-bg:  "#1B2A41"   # midnight navy (both modes)
+    code-color: "#8F3A18"   # burnt orange (darkened)
+    border-color: "#E4D8B8"
+    body-secondary-bg: "#F4ECD6"
+    body-tertiary-bg:  "#F7F1E2"
     # dark mode
-    body-bg-dark:          "#211F3A"   # Robot Indigo, deepened
-    body-color-dark:       "#F6E6D5"   # Chrome Cream
-    link-color-dark:       "#E6703D"   # Solar Foods Orange
-    link-hover-color-dark: "#F6E6D5"   # Chrome Cream
-    code-color-dark:       "#E6703D"   # Solar Foods Orange
-    navbar-dark-bg:        "#312F54"   # Robot Indigo
+    body-bg-dark:    "#141E2E"
+    body-color-dark: "#EDE3C8"
+    body-secondary-bg-dark: "#1B2A41"
+    body-tertiary-bg-dark:  "#1F2D44"
+    border-color-dark: "#2E3F5C"
+    link-color-dark:       "#7FBFC6"
+    link-hover-color-dark: "#E8A33D"
+    code-color-dark: "#F0B865"
     base_font:
-      google: Ubuntu
+      google: IBM Plex Sans
     heading_font:
-      google: Fira Sans Condensed
+      google: IBM Plex Sans Condensed
     code_font:
-      google: Ubuntu Mono
+      google: IBM Plex Mono
